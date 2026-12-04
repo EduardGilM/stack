@@ -1,0 +1,279 @@
+/* Manta Style: tokens y utilidades para Tailwind CSS v4 (+ tw-animate-css).
+   Fuentes: @fontsource-variable/inter y @fontsource-variable/geist-mono.
+   Pon `class="dark"` en <html>. Envuelve la portada en `.theme-landing`
+   y el contenedor del panel en `.backdrop`. Adapta los valores a la marca;
+   conserva los roles y las reglas (tono en vez de línea, cristal, una sola señal). */
+
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Dashboard theme, dark only: dark glass over a lighter backdrop, soft
+   corners, no outlines. Things are told apart by their tone, never by a line.
+   Monochrome on purpose: white is the action colour, grey the selection, and
+   one blue (--signal) is kept for thin marks only: progress and links. */
+:root,
+.dark {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Surfaces, back to front: page, rail and side panels, main panel, floating layers. */
+  --background: #0b0b0b;
+  --foreground: #f5f5f5;
+  --card: #161616;
+  --card-foreground: #f5f5f5;
+  --popover: #262626;
+  --popover-foreground: #f5f5f5;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1f1f1f;
+  --secondary-foreground: #f5f5f5;
+  --muted: #1f1f1f;
+  --muted-foreground: #8f8f8f;
+  --accent: #262626;
+  --accent-foreground: #fafafa;
+  --destructive: #ff6467;
+  /* No outlines: every `border` utility draws nothing. */
+  --border: transparent;
+  --input: #2c2c2c;
+  --ring: #5aa2e6;
+  /* Form controls are filled, not outlined. */
+  --control-line: transparent;
+  --control-fill: rgb(255 255 255 / 0.06);
+  --control-fill-hover: rgb(255 255 255 / 0.1);
+
+  --sidebar: #161616;
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-primary: #fafafa;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #222222;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: transparent;
+  --sidebar-ring: #5aa2e6;
+
+  /* The landing's blue, for thin marks only. */
+  --signal: #5aa2e6;
+  --success: #3ecf8e;
+  --warning: #f5b544;
+
+  /* Compact type: 13px is the dashboard's body size. */
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: calc(1.25 / 0.8125);
+}
+
+/* The landing keeps the look it was approved with: Helvetica, rounded chat box,
+   white send button. Every token it reads is pinned here, so restyling the
+   dashboard cannot reach it. */
+.theme-landing {
+  --radius: 0.625rem;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --background: #060606;
+  --foreground: #fafafa;
+  --card: #141414;
+  --card-foreground: #fefefe;
+  --popover: #0d0d0d;
+  --popover-foreground: #fefefe;
+  --primary: #fafafa;
+  --primary-foreground: #0a0a0a;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #fefefe;
+  --muted: #1a1a1a;
+  --muted-foreground: #a1a1a1;
+  --accent: #131d46;
+  --accent-foreground: #fefefe;
+  --destructive: #ff6467;
+  --border: #ffffff1f;
+  --input: #2a2a2a;
+  --control-line: #2a2a2a;
+  --control-fill: color-mix(in oklab, #2a2a2a 30%, transparent);
+  --control-fill-hover: color-mix(in oklab, #2a2a2a 50%, transparent);
+  --ring: #6b7cc4;
+  --signal: #6b7cc4;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* All derived from --radius. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Flat surfaces. Only layers that float over the page (dialogs, sheets,
+     tooltips) cast a shadow. */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-float: 0 24px 60px -16px rgb(0 0 0 / 0.6);
+
+  --font-sans: var(--font-body);
+  --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-signal: var(--signal);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+}
+
+/* Glass. The page behind is a smooth, lighter grey; the shell's cards are
+   sheets of dark glass laid over it, so the lighter field shows in the gaps
+   and, dimmed, through the sheets. Nothing is textured: the only marks of the
+   material are its tint, the blur of what passes behind it, and the thin line
+   of light its top edge catches. */
+.backdrop {
+  background: linear-gradient(180deg, #3e3e40 0%, #2a2a2c 100%);
+}
+@utility glass {
+  background-color: rgb(8 8 9 / 0.56);
+  -webkit-backdrop-filter: blur(40px) saturate(1.15);
+  backdrop-filter: blur(40px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    inset 0 0 0 1px rgb(255 255 255 / 0.035);
+}
+/* A lighter sheet laid on a card: panels, tiles, steps. */
+@utility pane {
+  background-color: rgb(255 255 255 / 0.045);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.045);
+}
+/* A layer that floats over the page (dialog, sheet, the inspector when it
+   opens over the thread): the same glass, blurring what it covers. */
+@utility glass-float {
+  background-color: rgb(24 24 26 / 0.78);
+  -webkit-backdrop-filter: blur(32px) saturate(1.15);
+  backdrop-filter: blur(32px) saturate(1.15);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 0 0 1px rgb(255 255 255 / 0.04),
+    var(--shadow-float);
+}
+
+/* The one loader: four squares lit in turn. */
+@keyframes square-loader {
+  0% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.22;
+  }
+}
+.square-loader {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+}
+.square-loader > i {
+  background: currentColor;
+  opacity: 0.22;
+  animation: square-loader 1.2s linear infinite;
+}
+.square-loader > i:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.square-loader > i:nth-child(4) {
+  animation-delay: 0.6s;
+}
+.square-loader > i:nth-child(3) {
+  animation-delay: 0.9s;
+}
+
+/* Status text of a job that is still working: a highlight sweeps across it. */
+@keyframes text-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.text-shimmer {
+  background: linear-gradient(90deg, var(--muted-foreground) 35%, var(--foreground) 50%, var(--muted-foreground) 65%) 0 0 /
+    200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: text-shimmer 2.4s linear infinite;
+}
+
+/* The thin bar under a working job: the filled part breathes while more is on the way. */
+@keyframes bar-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+.bar-sweep {
+  animation: bar-sweep 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-shimmer {
+    animation: none;
+    background: none;
+    color: var(--muted-foreground);
+  }
+  .bar-sweep {
+    animation: none;
+    display: none;
+  }
+  .square-loader > i {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* No visible scrollbars anywhere; areas still scroll with the wheel, trackpad and keyboard. */
+* {
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
