@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dots Landing Style"
+  short_description: "Landings animadas en mosaico de cuentas (dot matrix) estilo mantalabs"
