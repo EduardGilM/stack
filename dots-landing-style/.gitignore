@@ -1,0 +1,11 @@
+# Conservar la skill distribuible aunque un repositorio contenedor ignore .agents.
+!.agents/
+!.agents/skills/
+!.agents/skills/dots-landing-style/
+
+# Archivos locales de instalación y herramientas.
+node_modules/
+skills-lock.json
+.DS_Store
+dist/
+__pycache__/
